@@ -1,6 +1,6 @@
 const inProduction = import.meta.env.PROD;
 const url = inProduction
-  ? "http://ec2-18-130-127-69.eu-west-2.compute.amazonaws.com"
+  ? "https://ee6z5y7lfbknsyhomemgwsbmaa0fsqwh.lambda-url.eu-west-2.on.aws"
   : "http://localhost:8080";
 
 export const endGame = () => sessionStorage.removeItem("gameId");
