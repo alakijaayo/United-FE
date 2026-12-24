@@ -1,6 +1,6 @@
-import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
-import { resetCount, setCount } from "../../api/api";
+import { useContext, useEffect } from "react";
+import { useNavigate } from "react-router";
+import { getGame } from "../../api/api";
 import Layout from "../../layout";
 import { UserContext } from "../../providers/UserProvider";
 import { CorrectAnswer, Next, StyledDiv, Text } from "./Answer.style";
@@ -17,18 +17,15 @@ function Answer() {
     return history(link);
   };
 
-  if (questionCount === 0) {
-    sessionStorage.length === 2
-      ? setCount(
-          sessionStorage.getItem("questionCount"),
-          sessionStorage.getItem("score")
-        ).then((response) => {
-          dispatch({ type: "resetNumbers", payload: response });
-          dispatch({ type: "correctAnswer", payload: response });
-          dispatch({ type: "setLink", payload: response });
-        })
-      : resetCount();
-  }
+  useEffect(() => {
+    if (questionCount === 0) {
+      getGame().then((response) => {
+        dispatch({ type: "resetNumbers", payload: response });
+        dispatch({ type: "correctAnswer", payload: response });
+        dispatch({ type: "setLink", payload: response });
+      });
+    }
+  }, [dispatch, questionCount]);
 
   return (
     <Layout>

@@ -1,16 +1,15 @@
 import { Grid } from "@mui/material";
 import { useContext, useEffect, useState } from "react";
-import { checkAnswer, getQuestion, resetCount, setCount } from "../../api/api";
+import { checkAnswer, getQuestion } from "../../api/api";
 import Layout from "../../layout";
 import Question from "../../models/Question";
 import { UserContext } from "../../providers/UserProvider";
 import { QuestionText, StyledGrid, Option } from "./Questions.style";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 function Questions() {
   const history = useNavigate();
-  const { state, dispatch } = useContext(UserContext);
-  const { questionCount } = state;
+  const { dispatch } = useContext(UserContext);
   const [question, setQuestion] = useState<Question>({
     number: null,
     question: "",
@@ -20,24 +19,13 @@ function Questions() {
     option_d: "",
   });
 
-  if (questionCount === 0) {
-    sessionStorage.length === 2
-      ? setCount(
-          sessionStorage.getItem("questionCount"),
-          sessionStorage.getItem("score")
-        ).then((response) => {
-          dispatch({ type: "resetNumbers", payload: response });
-        })
-      : resetCount();
-  }
-
   useEffect(() => {
     getQuestion().then((response) => {
       dispatch({
         type: "setLink",
         payload: { link: window.location.pathname },
       });
-      dispatch({ type: "incrementQuestion", payload: response });
+      dispatch({ type: "resetNumbers", payload: response });
       setQuestion({
         number: response.number,
         question: response.question,
@@ -46,7 +34,6 @@ function Questions() {
         option_c: response.option_c,
         option_d: response.option_d,
       });
-      sessionStorage.setItem("questionCount", response.questionCount);
     });
   }, [dispatch]);
 
@@ -57,7 +44,6 @@ function Questions() {
       } else {
         dispatch({ type: "correctAnswer", payload: response });
       }
-      sessionStorage.setItem("score", response.score);
       history(response.url);
     });
   };
@@ -76,12 +62,16 @@ function Questions() {
     <Layout>
       {question && (
         <>
-          <QuestionText aria-label="question" variant="h3">
+          <QuestionText
+            aria-label="question"
+            variant="h3"
+            isShort={nextQuestion.length <= 80}
+          >
             {nextQuestion}
           </QuestionText>
-          <StyledGrid container rowSpacing={{ xs: 4, md: 12 }} spacing={2}>
+          <StyledGrid container rowSpacing={{ xs: 2, md: "8vh" }} spacing={2}>
             {answer.map((answers, idx) => (
-              <Grid item xs={12} md={6} key={`option ${idx + 1}`}>
+              <Grid size={{ xs: 12, md: 6 }} key={`option ${idx + 1}`}>
                 <Option
                   aria-label={`option ${idx + 1}`}
                   variant="contained"

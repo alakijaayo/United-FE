@@ -7,7 +7,7 @@ export const Text = styled(Typography)`
   text-align: center;
 
   ${({ theme }) => theme.breakpoints.up("md")} {
-    font-size: 60px;
+    font-size: 55px;
   }
 `;
 

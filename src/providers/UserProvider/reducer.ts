@@ -23,9 +23,6 @@ type QuestionPayload = {
   correctAnswer: {
     answer: string;
   };
-  incrementQuestion: {
-    questionCount: string;
-  };
   resetNumbers: {
     score: string;
     questionCount: string;
@@ -40,11 +37,6 @@ export type QuestionAction =
 
 const reducer = (state: State, action: QuestionAction): State => {
   switch (action.type) {
-    case "incrementQuestion":
-      return {
-        ...state,
-        questionCount: parseInt(action.payload.questionCount),
-      };
     case "incrementScore":
       return {
         ...state,
