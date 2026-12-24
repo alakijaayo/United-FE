@@ -5,6 +5,14 @@ const url = inProduction
 
 export const endGame = () => sessionStorage.removeItem("gameId");
 
+const resumeGame = async () => {
+  const { link, questionCount } = await getGame();
+  const isFinished =
+    link === window.location.pathname && questionCount === "25";
+
+  window.location.assign(isFinished ? "/result" : link);
+};
+
 const request = async (path: string, options?: RequestInit) => {
   const response = await fetch(url + path, options);
 
@@ -12,6 +20,11 @@ const request = async (path: string, options?: RequestInit) => {
     endGame();
     window.location.assign("/");
     throw new Error("Game not found");
+  }
+
+  if (response.status === 409) {
+    await resumeGame();
+    throw new Error("Game can't continue from this page");
   }
 
   return await response.json();

@@ -10,6 +10,7 @@ import { useNavigate } from "react-router";
 function Questions() {
   const history = useNavigate();
   const { dispatch } = useContext(UserContext);
+  const [hasAnswered, setHasAnswered] = useState(false);
   const [question, setQuestion] = useState<Question>({
     number: null,
     question: "",
@@ -38,6 +39,9 @@ function Questions() {
   }, [dispatch]);
 
   const handleOnClick = (option: string) => {
+    if (hasAnswered || question.number === null) return;
+    setHasAnswered(true);
+
     checkAnswer(question.number, option).then((response) => {
       if (response.url === "/correct") {
         dispatch({ type: "incrementScore", payload: response });
