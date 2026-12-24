@@ -29,9 +29,7 @@ const getGameId = async (): Promise<string> => {
 export const getQuestion = async () => {
   const gameId = await getGameId();
 
-  return request(
-    `${window.location.pathname}/${import.meta.env.MODE}/${gameId}`
-  );
+  return request(`${window.location.pathname}/${gameId}`);
 };
 
 export const getGame = () =>
