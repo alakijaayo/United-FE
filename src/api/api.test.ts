@@ -1,4 +1,4 @@
-import { getQuestion } from "./api";
+import { endGame, getQuestion, getSavedScore, saveScore } from "./api";
 
 const respond = (status: number, body: object = {}) =>
   new Response(JSON.stringify(body), { status });
@@ -38,6 +38,26 @@ describe("api", () => {
 
     expect(assign).toHaveBeenCalledWith("/");
     expect(sessionStorage.getItem("gameId")).toBeNull();
+  });
+
+  test("It remembers the saved score until the game ends", async () => {
+    visit("/result");
+    const fetch = vi.fn().mockResolvedValue(respond(200, { place: 3 }));
+    vi.stubGlobal("fetch", fetch);
+
+    await saveScore("Ayo", 18, "easy");
+
+    expect(fetch.mock.calls[0][0]).toMatch(/\/score\/game-1$/);
+    expect(fetch.mock.calls[0][1].body).toBe('{"name":"Ayo"}');
+    expect(getSavedScore()).toEqual({
+      name: "Ayo",
+      score: 18,
+      level: "easy",
+      place: 3,
+    });
+
+    endGame();
+    expect(getSavedScore()).toBeNull();
   });
 
   describe("When the backend refuses the request", () => {

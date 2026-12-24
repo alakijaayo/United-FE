@@ -23,7 +23,7 @@ function Header() {
     iconProps: {
       color: "white",
     },
-    path: "/",
+    path: "/leaderboard/easy",
   };
 
   return (
@@ -36,7 +36,11 @@ function Header() {
           <IconButton options={homeOptions} />
           <Text variant="h4">United Quiz</Text>
           <IconButton options={leaderboardOptions} />
-          <StyledButton color="inherit" variant="outlined" href="/">
+          <StyledButton
+            color="inherit"
+            variant="outlined"
+            href="/leaderboard/easy"
+          >
             Leaderboard
           </StyledButton>
         </StyledToolbar>

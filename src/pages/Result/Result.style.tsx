@@ -1,4 +1,4 @@
-import { styled, TextField, Typography } from "@mui/material";
+import { Button, styled, TextField, Typography } from "@mui/material";
 
 export const Text = styled(Typography)`
   margin: 1rem;
@@ -12,17 +12,34 @@ export const Text = styled(Typography)`
 `;
 
 export const UserName = styled(TextField)`
-  margin: 1rem;
   width: 350px;
+  max-width: 100%;
+`;
+
+export const NameForm = styled("form")`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 1rem;
+`;
+
+export const SaveButton = styled(Button)`
+  width: 250px;
+  height: 60px;
+  background: red;
+  font-size: 24px;
+  font-weight: 800;
+
+  &:hover {
+    background: black;
+  }
 `;
 
 export const StyledDiv = styled("div")`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  width: 100%;
 `;

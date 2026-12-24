@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router";
 import Answer from "../pages/Answer";
 import HomePage from "../pages/HomePage";
+import Leaderboard from "../pages/Leaderboard";
 import Questions from "../pages/Questions";
 import Result from "../pages/Result";
 
@@ -18,6 +19,10 @@ function Router() {
         <Route key={`${path}`} path={path} element={<Answer />} />
       ))}
       <Route path="/result" element={<Result />} />
+      <Route
+        path="/leaderboard/:level"
+        element={<Leaderboard levels={questionRoutes} />}
+      />
     </Routes>
   );
 }
