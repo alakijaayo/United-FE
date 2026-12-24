@@ -26,5 +26,13 @@ describe("Result Quote", () => {
       const result = resultQuote(23);
       expect(result).toEqual("A true United Legend");
     });
+
+    test.each([
+      [6, "As good as the David Bellion signing"],
+      [11, "A decent United signing"],
+      [16, "A quality United signing"],
+    ])("It gives a score of %i the right quote", (score, quote) => {
+      expect(resultQuote(score)).toEqual(quote);
+    });
   });
 });
