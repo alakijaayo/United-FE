@@ -1,46 +1,52 @@
-# Getting Started with Create React App
+# United Quiz: Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Manchester United quiz. Pick a level, answer 25 questions and get your name on the leaderboard.
 
-## Available Scripts
+**Play it:** http://unitedfebucket.s3-website.eu-west-2.amazonaws.com
 
-In the project directory, you can run:
+The API is in [United-BE](https://github.com/alakijaayo/United-BE).
 
-### `npm start`
+## Built with
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+React, TypeScript, Vite, MUI and React Router. Tested with Vitest and React Testing Library.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Run it locally
 
-### `npm test`
+1. Start the backend on port 8080 (see the United-BE README).
+2. Install and start the frontend:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+3. Open http://localhost:3000. The backend only accepts local requests from port 3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Commands
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Command | What it does |
+|---|---|
+| `npm start` | Runs the app on port 3000 |
+| `npm test` | Runs the tests once |
+| `npm run build` | Checks types and builds into `build` |
+| `npm run preview` | Serves the last build locally |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Pages
 
-### `npm run eject`
+| Address | Page |
+|---|---|
+| `/` | Pick a level (this also ends the current game) |
+| `/easy`, `/medium`, `/hard` | Questions |
+| `/correct`, `/incorrect` | Result of the last answer |
+| `/result` | Final score, and save your name |
+| `/leaderboard/:level` | Top 20 for a level |
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## How it works
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- `src/api/api.ts` makes every call to the backend.
+- The game ID is kept in `sessionStorage`, so refreshing carries on the same game.
+- If the backend doesn't know the game (404), the player goes to the home page. If a request doesn't fit the game (409), they go back to their question or results.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Deployment
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Pushing to `main` runs `buildspec.yml` in AWS CodeBuild, which tests, builds and deploys the site to S3. If a change needs a new endpoint, deploy United-BE first.
