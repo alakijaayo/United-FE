@@ -5,7 +5,7 @@ import Layout from "../../layout";
 import Question from "../../models/Question";
 import { UserContext } from "../../providers/UserProvider";
 import { QuestionText, StyledGrid, Option } from "./Questions.style";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 function Questions() {
   const history = useNavigate();
@@ -81,7 +81,7 @@ function Questions() {
           </QuestionText>
           <StyledGrid container rowSpacing={{ xs: 4, md: 12 }} spacing={2}>
             {answer.map((answers, idx) => (
-              <Grid item xs={12} md={6} key={`option ${idx + 1}`}>
+              <Grid size={{ xs: 12, md: 6 }} key={`option ${idx + 1}`}>
                 <Option
                   aria-label={`option ${idx + 1}`}
                   variant="contained"

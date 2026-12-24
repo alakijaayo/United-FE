@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { resetCount, setCount } from "../../api/api";
 import Layout from "../../layout";
 import { UserContext } from "../../providers/UserProvider";

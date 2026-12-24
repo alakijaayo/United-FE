@@ -5,8 +5,6 @@ export const Wrapper = styled("div")`
   justify-content: center;
   align-items: center;
   flex-direction: column;
-
-  ${({ theme }) => theme.breakpoints.up("md")} {
-    margin: 1rem;
-  }
+  gap: 24px;
+  padding: 24px;
 `;

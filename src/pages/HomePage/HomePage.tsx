@@ -29,7 +29,7 @@ function HomePage({ levels }: HomePageProps) {
       <Text variant="h3">Please choose your difficulty:</Text>
       <StyledGrid container rowSpacing={{ xs: 3, md: 6 }}>
         {levels.map((level, idx) => (
-          <Grid key={`${level}-${idx}`} item xs={12} md={4}>
+          <Grid key={`${level}-${idx}`} size={{ xs: 12, md: 4 }}>
             <StyledButton variant="contained" disableRipple href={level}>
               {level}
             </StyledButton>

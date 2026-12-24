@@ -1,10 +1,10 @@
-const inProduction = process.env.NODE_ENV === "production";
+const inProduction = import.meta.env.PROD;
 const url = inProduction
   ? "http://ec2-18-130-127-69.eu-west-2.compute.amazonaws.com"
   : "http://localhost:8080";
 
 export const getQuestion = async () => {
-  const variables = `${window.location.pathname}/${process.env.NODE_ENV}`;
+  const variables = `${window.location.pathname}/${import.meta.env.MODE}`;
   const URL = url + variables;
 
   const response = await fetch(URL);

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { ReactElement, PropsWithChildren } from "react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "react-router";
 import UserProvider from "../../providers/UserProvider";
 
 const renderWithPageProviders = (component: ReactElement) => {

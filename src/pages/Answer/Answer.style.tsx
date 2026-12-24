@@ -1,21 +1,18 @@
 import { styled, Typography, Button } from "@mui/material";
 
 export const Text = styled(Typography)`
-  margin-bottom: 1rem;
   font-weight: 800;
   font-size: 36px;
   text-align: center;
 
   ${({ theme }) => theme.breakpoints.up("md")} {
     font-size: 72px;
-    margin-bottom: 1.5rem;
   }
 `;
 
 export const CorrectAnswer = styled(Typography)`
   font-size: 22px;
   font-weight: 800;
-  margin-bottom: 1rem;
   text-align: center;
 
   ${({ theme }) => theme.breakpoints.up("md")} {
@@ -47,6 +44,7 @@ export const StyledDiv = styled("div")`
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 20px;
   position: absolute;
   top: 45%;
   left: 50%;

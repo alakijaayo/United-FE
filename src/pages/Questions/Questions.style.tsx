@@ -2,7 +2,6 @@ import { styled, Typography, Grid, Button } from "@mui/material";
 
 export const QuestionText = styled(Typography)`
   font-weight: 800;
-  margin: 1rem;
   text-align: center;
   font-size: 22px;
 
@@ -39,12 +38,9 @@ export const Option = styled(Button)`
 export const StyledGrid = styled(Grid)`
   text-align: center;
   width: 90%;
-  position: absolute;
-  top: 35%;
 
   ${({ theme }) => theme.breakpoints.up("md")} {
-    margin: auto;
+    padding-top: 64px;
     width: 100%;
-    top: 30%;
   }
 `;
