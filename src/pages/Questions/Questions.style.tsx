@@ -1,13 +1,15 @@
 import { styled, Typography, Grid, Button } from "@mui/material";
 
-export const QuestionText = styled(Typography)`
+export const QuestionText = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== "isShort",
+})<{ isShort: boolean }>`
   font-weight: 800;
   text-align: center;
-  font-size: 22px;
-
-  ${({ theme }) => theme.breakpoints.up("md")} {
-    font-size: 55px;
-  }
+  font-size: clamp(
+    18px,
+    min(5vw, ${({ isShort }) => (isShort ? "8vh" : "5vh")}),
+    55px
+  );
 `;
 
 export const Option = styled(Button)`
@@ -40,7 +42,7 @@ export const StyledGrid = styled(Grid)`
   width: 90%;
 
   ${({ theme }) => theme.breakpoints.up("md")} {
-    padding-top: 64px;
+    padding-top: 24px;
     width: 100%;
   }
 `;
